@@ -2,7 +2,7 @@
   "$GMProject":"v1",
   "%Name":"AnotherlandsProject",
   "AudioGroups":[
-    {"$GMAudioGroup":"","%Name":"audiogroup_default","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
     "children":[],
@@ -36,6 +36,9 @@
     {"$GMFolder":"","%Name":"Scenery","folderPath":"folders/Assets/Sprites/Scenery.yy","name":"Scenery","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Grasses","folderPath":"folders/Assets/Sprites/Scenery/Grasses.yy","name":"Grasses","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Other","folderPath":"folders/Assets/Sprites/Scenery/Other.yy","name":"Other","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"UI","folderPath":"folders/Assets/UI.yy","name":"UI","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"MittechApps","folderPath":"folders/Assets/UI/MittechApps.yy","name":"MittechApps","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Inventory","folderPath":"folders/Assets/UI/MittechApps/Inventory.yy","name":"Inventory","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Copyrights","folderPath":"folders/Copyrights.yy","name":"Copyrights","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"font_pressStart2p","folderPath":"folders/Copyrights/font_pressStart2p.yy","name":"font_pressStart2p","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Rooms","folderPath":"folders/Rooms.yy","name":"Rooms","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -198,6 +201,7 @@
     {"id":{"name":"spr_farbg_front","path":"sprites/spr_farbg_front/spr_farbg_front.yy",},},
     {"id":{"name":"spr_floor","path":"sprites/spr_floor/spr_floor.yy",},},
     {"id":{"name":"spr_grass","path":"sprites/spr_grass/spr_grass.yy",},},
+    {"id":{"name":"spr_inventory_index","path":"sprites/spr_inventory_index/spr_inventory_index.yy",},},
     {"id":{"name":"spr_player_back_arm","path":"sprites/spr_player_back_arm/spr_player_back_arm.yy",},},
     {"id":{"name":"spr_player_body","path":"sprites/spr_player_body/spr_player_body.yy",},},
     {"id":{"name":"spr_player_box","path":"sprites/spr_player_box/spr_player_box.yy",},},
