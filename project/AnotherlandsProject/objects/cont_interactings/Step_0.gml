@@ -1,9 +1,7 @@
 /// @description > cont_interactings step event
 // > code here
-/*
-	If mouse is far from the character, get the nearest interactables to the character
-	Else get the nearest interactables to the mouse
-*/
+
+// TODO: check CREATE event
 if (!instance_exists(obj_player_character)) {
     exit;
 }
