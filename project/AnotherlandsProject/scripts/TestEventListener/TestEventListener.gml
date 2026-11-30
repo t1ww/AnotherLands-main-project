@@ -1,4 +1,4 @@
-// TestEventListener.gml
+// TestEventListener
 function TestEventListener() {
 	show_debug_message("Testing event listener");
 

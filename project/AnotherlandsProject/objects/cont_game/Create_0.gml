@@ -14,8 +14,8 @@ persistent_controller_list = [
 
 // Controllers that only exist while actually playing
 ingame_controller_list = [
-	cont_interactings,
-	obj_player_controller
+	cont_interaction,
+	obj_playerController
 ];
 
 /// Creation functions

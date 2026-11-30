@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"cmp_animationState",
+  "%Name":"cmp_state_logic",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"cmp_animationState",
+  "name":"cmp_state_logic",
   "overriddenProperties":[],
   "parent":{
     "name":"Components",

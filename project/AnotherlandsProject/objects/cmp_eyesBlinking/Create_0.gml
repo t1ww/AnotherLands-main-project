@@ -1,4 +1,4 @@
-/// @description > objectname eventname event
+/// @description > cmp_eyesBlinking Create event
 // > code here
 // Inherit the parent event
 event_inherited();

@@ -2,10 +2,10 @@
 // > code here
 
 // TODO: check CREATE event
-if (!instance_exists(obj_player_character)) {
+if (!instance_exists(obj_playerCharacter)) {
     exit;
 }
-var _inst = null, _p = obj_player_controller.__.character.instance;
+var _inst = null, _p = obj_playerController.__.character.instance;
 
 // If mouse is near the player (128px)
 if(point_distance(mouse_x,mouse_y,_p.x,_p.y) < 256) {

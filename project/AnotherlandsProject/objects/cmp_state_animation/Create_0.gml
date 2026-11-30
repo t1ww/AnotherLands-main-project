@@ -1,4 +1,4 @@
-/// @description > cmp_animationState create event
+/// @description > cmp_state_animation Create event
 // > code here
 // Inherit the parent event
 event_inherited();

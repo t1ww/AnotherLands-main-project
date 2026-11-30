@@ -1,4 +1,4 @@
-/// @description > obj_debug_features Create event
+/// @description > obj_debugFeatures Create event
 // This object is for setting up debug features, debug overlay
 // As well as variables used to monitor for debugging
 // > imports

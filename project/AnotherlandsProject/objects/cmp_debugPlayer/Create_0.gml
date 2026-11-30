@@ -1,4 +1,4 @@
-/// @description > objectname eventname event
+/// @description > cmp_debugPlayer Create event
 // > code here
 
 // Inherit the parent event
@@ -7,28 +7,28 @@ event_inherited();
 watches = function() {
 	// Player controller
 	dbg_section("Player Value Section");
-	dbg_watch(ref_create(obj_player_controller.__,"input_h"));
-	dbg_watch(ref_create(obj_player_controller.__,"input_v"));
+	dbg_watch(ref_create(obj_playerController.__,"input_h"));
+	dbg_watch(ref_create(obj_playerController.__,"input_v"));
 
 	// Player character
 	dbg_section("Player Character Section");
 
 	// Parent
-	dbg_watch(ref_create(obj_player_character, "parent"));
+	dbg_watch(ref_create(obj_playerCharacter, "parent"));
 
 	// State
-	dbg_watch(ref_create(obj_player_character.state.current_state, "name"));
+	dbg_watch(ref_create(obj_playerCharacter.state.current_state, "name"));
 
 	// Varialbes
-	dbg_watch(ref_create(obj_player_character, "sprite_index"));
-	dbg_watch(ref_create(obj_player_character, "x"));
-	dbg_watch(ref_create(obj_player_character, "y"));
-	dbg_watch(ref_create(obj_player_character, "h_speed"));
-	dbg_watch(ref_create(obj_player_character, "v_speed"));
-	dbg_watch(ref_create(obj_player_character, "on_ground"));
-	dbg_watch(ref_create(obj_player_character, "jump_count"));
-	dbg_watch(ref_create(obj_player_character.__, "can_dash"));
-	dbg_watch(ref_create(obj_player_character.__, "prev_y"));
+	dbg_watch(ref_create(obj_playerCharacter, "sprite_index"));
+	dbg_watch(ref_create(obj_playerCharacter, "x"));
+	dbg_watch(ref_create(obj_playerCharacter, "y"));
+	dbg_watch(ref_create(obj_playerCharacter, "h_speed"));
+	dbg_watch(ref_create(obj_playerCharacter, "v_speed"));
+	dbg_watch(ref_create(obj_playerCharacter, "on_ground"));
+	dbg_watch(ref_create(obj_playerCharacter, "jump_count"));
+	dbg_watch(ref_create(obj_playerCharacter.__, "can_dash"));
+	dbg_watch(ref_create(obj_playerCharacter.__, "prev_y"));
 }
 
 parts_color_picker = function() {
@@ -57,14 +57,14 @@ parts_color_picker = function() {
 buttons = function() {
 	// player create
 	dbg_button("create",function() {
-		with(obj_player_controller) character_create(50,50);
+		with(obj_playerController) character_create(50,50);
 	});
 	dbg_same_line();
 	dbg_text("player character");
 
 	// player destroy
 	dbg_button("destroy",function() {
-		with(obj_player_controller) character_destroy();
+		with(obj_playerController) character_destroy();
 	});
 	dbg_same_line();
 	dbg_text("player character");

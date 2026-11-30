@@ -1,4 +1,7 @@
-// USER GENERATED SCRIPT	
+// USER GENERATED SCRIPT
+// TODO: turn this into a controller and split up the DATA parts
+// DATA will have default DATA, Loading, and Saving
+// Seeds, explored places, and flags for world's changes
 // //
 global.world = { 
 	generated : false, 

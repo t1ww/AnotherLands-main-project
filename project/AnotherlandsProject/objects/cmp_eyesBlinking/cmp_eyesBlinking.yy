@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"cmp_logicalState",
+  "%Name":"cmp_eyesBlinking",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"cmp_logicalState",
+  "name":"cmp_eyesBlinking",
   "overriddenProperties":[],
   "parent":{
     "name":"Components",

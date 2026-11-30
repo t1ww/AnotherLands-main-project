@@ -1,4 +1,4 @@
-/// @description > cmp_logicalState create event
+/// @description > cmp_state_logic Create event
 // > code here
 // Inherit the parent event
 event_inherited();
@@ -43,7 +43,7 @@ on_init = function() {
 						})
 					}
 				}
-				if (!cmp_player_input.get_sprint().check){
+				if (!cmp_playerInput.get_sprint().check){
 					// walk
 					animation_state.set_state(animation_state.walk);
 				} else {

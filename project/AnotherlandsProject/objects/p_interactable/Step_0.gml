@@ -1,6 +1,6 @@
 /// @description interaction
 // > code here
-if (cont_interactings.nearest_interact == id) {
+if (cont_interaction.nearest_interact == id) {
 	focused = true;
 } else {
 	focused = false;	

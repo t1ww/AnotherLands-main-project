@@ -1,4 +1,4 @@
-/// @description > obj_debug_features Step event
+/// @description > obj_debugFeatures Step event
 // Update mouse coords
 // Mouse coords
 dbg_mouse_x = mouse_x;

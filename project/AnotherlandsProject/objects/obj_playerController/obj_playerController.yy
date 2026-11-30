@@ -1,21 +1,19 @@
 {
   "$GMObject":"",
-  "%Name":"cmp_eyes_blinking",
+  "%Name":"obj_playerController",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"cmp_eyes_blinking",
+  "name":"obj_playerController",
   "overriddenProperties":[],
   "parent":{
-    "name":"Components",
-    "path":"folders/src/Main/Features/Entities/Player/Character/Components.yy",
+    "name":"Controller",
+    "path":"folders/src/Main/Features/Entities/Player/Controller.yy",
   },
-  "parentObjectId":{
-    "name":"p_components",
-    "path":"objects/p_components/p_components.yy",
-  },
-  "persistent":false,
+  "parentObjectId":null,
+  "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
   "physicsFriction":0.2,
@@ -32,10 +30,7 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"icon_component",
-    "path":"sprites/icon_component/icon_component.yy",
-  },
+  "spriteId":null,
   "spriteMaskId":null,
   "visible":true,
 }

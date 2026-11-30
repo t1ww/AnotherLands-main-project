@@ -1,4 +1,5 @@
-// cmp_player_input
+/// @description > cmp_playerInput Create event
+// > import here
 // > code here
 // Inherit the parent event
 event_inherited()

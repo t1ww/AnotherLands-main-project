@@ -1,13 +1,12 @@
-/// @description > playable character create event
+/// @description > obj_playerCharacter Create event
 // > Imports
     // Components
-	import(cmp_player_input);
-    import(cmp_eyes_blinking);
+	import(cmp_playerInput);
+    import(cmp_eyesBlinking);
 	
-	// States: CURRENTLY DOES NOT WORK
-	// > soln: pass in the instance for state creation to run in
-	import(cmp_animationState);
-	import(cmp_logicalState);
+	// States
+	import(cmp_state_animation);
+	import(cmp_state_logic);
 	
 	// Debug
 	import(cmp_debugPlayer);
@@ -86,9 +85,9 @@ depth -= 1;
 // MOVEMENTS
 movement = function() {
 		// INPUT CHECK
-		var _h_input = cmp_player_input.get_h();
-		var _v_input = cmp_player_input.get_v();
-		var _sprint_input = cmp_player_input.get_sprint();
+		var _h_input = cmp_playerInput.get_h();
+		var _v_input = cmp_playerInput.get_v();
+		var _sprint_input = cmp_playerInput.get_sprint();
 		// HORIZONTAL CONTROLS
             if (_h_input != 0) {
                 // increasing speed
@@ -193,7 +192,7 @@ set_facing_direction = function(_dir) {
 /// HANDLES
 // dashing
 	handle_dash = function() {
-			var _dash = cmp_player_input.get_dash();
+			var _dash = cmp_playerInput.get_dash();
 			if (_dash and __.can_dash) {
 				state.set_state(state.dash);
 			}	
@@ -208,8 +207,8 @@ set_pos = function(_x,_y){
 }
 
 // States
-cmp_animationState.init_on_instance(self);
-cmp_logicalState.init_on_instance(self);
+cmp_state_animation.init_on_instance(self);
+cmp_state_logic.init_on_instance(self);
 
 /// CREATE CALLING
 // body parts initialization

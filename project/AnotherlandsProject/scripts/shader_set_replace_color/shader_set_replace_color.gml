@@ -30,6 +30,8 @@ function array_color_normalized(_a) {
 }
 
 // Function to set the shader and its uniforms
+
+// TODO: I could just do 4 args?
 function shader_set_replace_colors(_color_array) {
     var _shd = shd_replaceColor;
 

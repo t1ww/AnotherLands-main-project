@@ -1,4 +1,4 @@
-/// @description > cont_interactings create event
+/// @description > cont_interaction Create event
 // > code here
 // Variable initialization
 nearest_interact = null;

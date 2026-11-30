@@ -1,19 +1,21 @@
 {
   "$GMObject":"",
-  "%Name":"obj_player_controller",
+  "%Name":"cmp_state_animation",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_player_controller",
+  "name":"cmp_state_animation",
   "overriddenProperties":[],
   "parent":{
-    "name":"Controller",
-    "path":"folders/src/Main/Features/Entities/Player/Controller.yy",
+    "name":"Components",
+    "path":"folders/src/Main/Features/Entities/Player/Character/Components.yy",
   },
-  "parentObjectId":null,
-  "persistent":true,
+  "parentObjectId":{
+    "name":"p_components",
+    "path":"objects/p_components/p_components.yy",
+  },
+  "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
   "physicsFriction":0.2,
@@ -30,7 +32,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"icon_component",
+    "path":"sprites/icon_component/icon_component.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

@@ -1,6 +1,6 @@
-/// @description > obj_player_controller create
+/// @description > obj_playerController Create event
 // > Imports
-import(cmp_player_input);
+import(cmp_playerInput);
 // > code here
 // Initializations
 var _self = self;
@@ -22,7 +22,7 @@ character_create = function(_x = 0, _y = 0, _config = {}) {
 	if (__.character.instance != null) {
 		character_destroy();	
 	}
-	var _inst = cont_game.create_entity(_x,_y, obj_player_character, _config);
+	var _inst = cont_game.create_entity(_x,_y, obj_playerCharacter, _config);
 	__.character.instance = _inst;
 	_inst.parent = id;
 	return _inst;
