@@ -133,7 +133,6 @@
     {"id":{"name":"obj_gen_text","path":"objects/obj_gen_text/obj_gen_text.yy",},},
     {"id":{"name":"obj_player_character","path":"objects/obj_player_character/obj_player_character.yy",},},
     {"id":{"name":"obj_player_controller","path":"objects/obj_player_controller/obj_player_controller.yy",},},
-    {"id":{"name":"obj_player_trail","path":"objects/obj_player_trail/obj_player_trail.yy",},},
     {"id":{"name":"obj_playerSpawn","path":"objects/obj_playerSpawn/obj_playerSpawn.yy",},},
     {"id":{"name":"obj_sky","path":"objects/obj_sky/obj_sky.yy",},},
     {"id":{"name":"obj_stairsCollision","path":"objects/obj_stairsCollision/obj_stairsCollision.yy",},},
