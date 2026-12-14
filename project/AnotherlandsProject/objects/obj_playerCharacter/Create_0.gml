@@ -237,7 +237,7 @@ eyes		= new bodypart(spr_player_eyes,		 self, 0, 0, make_color_rgb(20, 0, 0 ), "
 hair		= new bodypart(spr_player_hair,		 self, 0, 0, make_color_rgb(0, 255, 0), "hair");
 
 // drawing
-draw_bodyparts = function() {
+char_draw_self = function() {
     array_foreach(bodyparts_array, function(_e, _i) {
         _e.draw();
     });
