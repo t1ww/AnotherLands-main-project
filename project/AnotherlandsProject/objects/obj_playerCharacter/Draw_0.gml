@@ -4,5 +4,5 @@
 if(draw_separate_self) {
 	draw_bodyparts();	
 } else {
-	draw_self();	
+	draw_self();
 }

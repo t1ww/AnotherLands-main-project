@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_spriteRotations",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_spriteRotations",
+  "parent":{
+    "name":"Visual",
+    "path":"folders/src/Utility/Visual.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
