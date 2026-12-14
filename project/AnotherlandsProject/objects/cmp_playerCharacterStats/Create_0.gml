@@ -15,7 +15,8 @@ self [$ "magic_damage"] ??= 1;
 
 // Dex
 self [$ "speed"] ??= 1;
-self [$ "jump_height"] ??= 1;
+self [$ "jump_power"] ??= 1;
+self [$ "low_gravity"] ??= 1;
 
 // Wit
 self [$ "luck"]  ??= 1;

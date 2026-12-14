@@ -11,7 +11,7 @@ on_init = function() {
 		.set_name("state idle")
 		.set_step (function() {
 			// if move, state free
-			if (movement() and on_ground) {
+			if (movement() and on_ground()) {
 				state.set_state(state.free);
 			}
 			/// ANIMATION
@@ -66,7 +66,7 @@ on_init = function() {
 		.set_step (function() {
 				// controls	
 				movement();
-				if(on_ground){
+				if(on_ground()){
 					state.set_state(state.free);
 				}
 				/// ANIMATION

@@ -20,10 +20,16 @@ with __ {
 	/// Checking on ground
 	prev_y = other.y;
 		
-	/// Player stats
+	// Player stats
 	base_speed  = 3;
 	walk_speed  = .5;
 	air_control = .05;
+	
+	// Movement stats
+	h_accel   = .25; // This means take 4 frames for full speed
+	grv		  = .35;
+	fall_fric = .05; // Falling slower
+	jump_spd  = 5.5;
 	
 	/// Dashing
 	can_dash   = true;
@@ -44,21 +50,14 @@ character_color = {
 	pants : c_white,
 }
 
-// movement stats
-h_accel   = .25; // per frames
-grv		  = .35;
-fall_fric = .05;  // falling slower
-jump_spd  = 5.5;
-
 // dynamic stats
-on_ground = null;
 h_speed = 0;
 v_speed = 0;
 facing_direction = RIGHT; // RIGHT = 1, LEFT = -1;
 
 // Jumps
 normal_jump = function(){
-	v_speed = -jump_spd;
+	v_speed = -__.jump_spd;
 }
 jump_count = 0;
 jump_array = [normal_jump,normal_jump];
@@ -84,53 +83,45 @@ movement = function() {
             h_speed = (_h_input) * __.base_speed * __.walk_speed;
         }
     } else { 
-		// stopping
+		// Stopping
 		h_speed = 0;
     }
-	// RETURNS h_speed
 	
 	// VERTICAL CONTROLS
 	if (_v_input.pressed && jump_count < array_length(jump_array)) {
 		jump();
 	}
-	// gravity
-	var _gravity = grv;
-	v_speed = v_speed + ((v_speed > 0)? grv - fall_fric : grv );
-	
-	// RETURNS v_speed
+	// Gravity
+	var _gravity = __.grv;
+	v_speed = v_speed + ((v_speed > 0)? __.grv - __.fall_fric : __.grv );
 	
 	// Move and collide
 	var _colliders = movement_collision(h_speed,v_speed,obj_collision);
-	// set h_speed to 0 when hitting wall
+	// Set h_speed to 0 when hitting wall
 	if(array_length(_colliders.h_colliders) != 0){
 	    h_speed = 0;
 	}
-	// set v_speed to 0 when hitting ground
+	// Set v_speed to 0 when hitting ground
 	if(array_length(_colliders.v_colliders) != 0){
 	    v_speed = 0;
 	}
-	on_ground_check();
-	if (!on_ground and state != state.mid_air) {
+	if (!on_ground() and state != state.mid_air) {
 		state.set_state(state.mid_air);	
 	}
-	var _moving = (h_speed != 0 or !on_ground);
+	var _moving = (h_speed != 0 or !on_ground() );
 	return _moving;
 }
-// //
+
 movement_collision = function(_hsp, _vsp, _collsion_object) {
-		// apply speed with collision
-		// Horizontal move & collide
-		var _h_colliders = move_and_collide(_hsp, 0, _collsion_object, abs(_hsp));
-             
-		// Vertical move & collide
-		var _v_colliders = move_and_collide(0, _vsp, _collsion_object, abs(_vsp) , _hsp, _vsp, _hsp, _vsp);
-		
-		//// moving down slope
-		//if (on_ground) && (place_meeting(x,y + abs(_hsp) + 1 ,_collsion_object)) && (_vsp >= 0) {   
-		//    _vsp += abs(_hsp) + 1;
-		//}
-		return { h_colliders : _h_colliders, v_colliders : _v_colliders };
-	}
+	// apply speed with collision
+	// Horizontal move & collide
+	var _h_colliders = move_and_collide(_hsp, 0, _collsion_object, abs(_hsp));
+         
+	// Vertical move & collide
+	var _v_colliders = move_and_collide(0, _vsp, _collsion_object, abs(_vsp) , _hsp, _vsp, _hsp, _vsp);
+
+	return { h_colliders : _h_colliders, v_colliders : _v_colliders };
+}
 
 /// OTHERS
 set_sprite = function(_spr) {
@@ -145,12 +136,12 @@ animation_wrap = function(_start, _end) {
 		}
 	}
 
-on_ground_check = function() {
+on_ground = function() {
 		if (y != __.prev_y or !place_meeting(x,bbox_bottom,obj_collision)) {
-			on_ground = false;
 			__.prev_y = y;
+			return false;
 		} else {
-			on_ground = true;	
+			return true;	
 		}
 	}
 // //
@@ -195,7 +186,7 @@ cmp_state_logic.init_on_instance(self);
 // Set player 1 unit closer to the screen
 depth -= 1;
 
-// constructor
+// Constructor
 bodypart = function(_sprite, _follow, _offset_x, _offset_y, _target_color, _new_color, _config = function() {}) constructor {
     // variables
     sprite_index = _sprite;
@@ -227,7 +218,7 @@ bodypart = function(_sprite, _follow, _offset_x, _offset_y, _target_color, _new_
     array_push(follow.bodyparts_array, self);
 }
 
-// create the body parts for drawing
+// Create the body parts for drawing
 legs		= new bodypart(spr_player_legs,		 self, 0, 0, make_color_rgb(0, 0, 255), "pants");
 body		= new bodypart(spr_player_body,		 self, 0, 0, make_color_rgb(255, 0, 0), "shirt");
 back_arm	= new bodypart(spr_player_back_arm,  self, 0, 0, make_color_rgb(255, 0, 0), "shirt");
@@ -236,7 +227,7 @@ head		= new bodypart(spr_player_head,		 self, 0, 0, make_color_rgb(255, 0, 0), "
 eyes		= new bodypart(spr_player_eyes,		 self, 0, 0, make_color_rgb(20, 0, 0 ), "eyes");
 hair		= new bodypart(spr_player_hair,		 self, 0, 0, make_color_rgb(0, 255, 0), "hair");
 
-// drawing
+// Function for draw
 char_draw_self = function() {
     array_foreach(bodyparts_array, function(_e, _i) {
         _e.draw();

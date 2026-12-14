@@ -1,6 +1,6 @@
 // User-Generated Script.gml - description
 // code here >
-function set_shd_outline(_sprite, _frame, _thickness = 1.5, _color = c_white) {
+function shader_set_outline(_sprite, _frame, _thickness = 1.5, _color = c_white) {
     var _tex = sprite_get_texture(_sprite, _frame);
 
     shader_set(shd_outline);

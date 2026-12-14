@@ -10,7 +10,7 @@ if (focused) {
 	
 	// Drawing outline
 	gpu_set_blendmode_ext(bm_inv_dest_colour, bm_inv_src_alpha);
-	set_shd_outline(sprite_index, image_index, 1.5, c_white);
+	shader_set_outline(sprite_index, image_index, 1.5, c_white);
 	draw_self();
 	shader_reset();
 	gpu_set_blendmode(bm_normal);
