@@ -9,9 +9,11 @@ if (focused) {
 	draw_text(x, bbox_top-10, key_interact);
 	
 	// Drawing outline
+	gpu_set_blendmode_ext(bm_inv_dest_colour, bm_inv_src_alpha);
 	set_shd_outline(sprite_index, image_index, 1.5, c_white);
 	draw_self();
 	shader_reset();
+	gpu_set_blendmode(bm_normal);
 }
 
 // Draw self
