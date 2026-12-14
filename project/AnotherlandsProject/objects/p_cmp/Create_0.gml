@@ -1,4 +1,6 @@
-// parent_components
+/// @description > parent_components
+// > import here
+// > code here
 persistent = true; // Component stay alive
 visible = false; // Component stay hidden
 

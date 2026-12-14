@@ -13,8 +13,8 @@
     "path":"folders/src/Main/Controllers.yy",
   },
   "parentObjectId":{
-    "name":"p_controllers",
-    "path":"objects/p_controllers/p_controllers.yy",
+    "name":"p_cont",
+    "path":"objects/p_cont/p_cont.yy",
   },
   "persistent":true,
   "physicsAngularDamping":0.1,

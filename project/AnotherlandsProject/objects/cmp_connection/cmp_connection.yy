@@ -10,8 +10,8 @@
     "path":"folders/src/Main/Features/Entities/Player/Controller/Components.yy",
   },
   "parentObjectId":{
-    "name":"p_components",
-    "path":"objects/p_components/p_components.yy",
+    "name":"p_cmp",
+    "path":"objects/p_cmp/p_cmp.yy",
   },
   "persistent":false,
   "physicsAngularDamping":0.1,

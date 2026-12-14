@@ -1,140 +1,121 @@
 /// @description > obj_playerCharacter Create event
-// > Imports
-    // Components
-	import(cmp_playerInput);
-    import(cmp_eyesBlinking);
-	
-	// States
-	import(cmp_state_animation);
-	import(cmp_state_logic);
-	
-	// Debug
-	import(cmp_debugPlayer);
+// > import here
+// Components
+import(cmp_playerInput);
+import(cmp_playerCharacterStats)
+import(cmp_eyesBlinking);
+
+// States
+import(cmp_state_animation);
+import(cmp_state_logic);
+
+// Debug
+import(cmp_debugPlayer);
+
 // > code here
-// Set player 1 unit closer to the screen
-depth -= 1;
-
-/// Variable initialization
-#region /// public
-	// variable
-	name = "player";
-	// colors
-	character_color = {
-		skin  : c_white,
-		eyes  : c_black,
-		hair  : c_white,
-		hat   : c_white,
-		shirt : c_white,
-		pants : c_white,
-	}
+/// Variable initializations
+// Private
+__ = {};
+with __ {
+	/// Checking on ground
+	prev_y = other.y;
 		
-	/// RPG STATS
-	// def
-	self [$ "health"]  ??= 1;
-	self [$ "defense"] ??= 1;
-	// dmg
-	self [$ "melee_damage"] ??= 1;
-	self [$ "range_damage"] ??= 1;
-	self [$ "magic_damage"] ??= 1;
-	// other
-	self [$ "speed"] ??= 1;
-	self [$ "luck"]  ??= 1;
-	self [$ "reputation"] ??= 1;
+	/// Player stats
+	base_speed  = 3;
+	walk_speed  = .5;
+	air_control = .05;
 	
-	// movement stats
-	h_accel   = .25; // per frames
-	grv		  = .35;
-	fall_fric = .05;  // falling slower
-	jump_spd  = 5.5;
-	
-	// dynamic stats
-	on_ground = null;
-	h_speed = 0;
-	v_speed = 0;
-	facing_direction = RIGHT; // RIGHT = 1, LEFT = -1;
+	/// Dashing
+	can_dash   = true;
+	base_dash_speed = 12;
+}
 
-	// jumps
-	normal_jump = function(){
-		v_speed = -jump_spd;
-	}
-	jump_count = 0;
-	jump_array = [normal_jump,normal_jump];
-#endregion 
+// Public
+// Account
+name = "player";
 
-#region /// private
-	__ = {};
-	with __ {
-		/// for checking on ground
-			prev_y = other.y;
-			
-		/// player stats
-			base_speed  = 3;
-			walk_speed  = .5;
-			air_control = .05;
-		
-		/// dashing
-			can_dash   = true;
-			dash_speed = 12;
-		
-		// testing
-			test1 = 0;
-	}	
-#endregion 
+// Colors
+character_color = {
+	skin  : c_white,
+	eyes  : c_black,
+	hair  : c_white,
+	hat   : c_white,
+	shirt : c_white,
+	pants : c_white,
+}
 
-/// player functions
-// MOVEMENTS
+// movement stats
+h_accel   = .25; // per frames
+grv		  = .35;
+fall_fric = .05;  // falling slower
+jump_spd  = 5.5;
+
+// dynamic stats
+on_ground = null;
+h_speed = 0;
+v_speed = 0;
+facing_direction = RIGHT; // RIGHT = 1, LEFT = -1;
+
+// Jumps
+normal_jump = function(){
+	v_speed = -jump_spd;
+}
+jump_count = 0;
+jump_array = [normal_jump,normal_jump];
+
+// Body parts initialization
+bodyparts_array = [];
+draw_separate_self = true;
+
+/// Functions
 movement = function() {
-		// INPUT CHECK
-		var _h_input = cmp_playerInput.get_h();
-		var _v_input = cmp_playerInput.get_v();
-		var _sprint_input = cmp_playerInput.get_sprint();
-		// HORIZONTAL CONTROLS
-            if (_h_input != 0) {
-                // increasing speed
-                if (_sprint_input.check) {
-                    // running
-                    h_speed = (_h_input) * __.base_speed;
-                }else{
-                    // walking
-                    h_speed = (_h_input) * __.base_speed * __.walk_speed;
-                }
-            } else { 
-				// stopping
-				h_speed = 0;
-            }
-			// RETURNS h_speed
-			
-		// VERTICAL CONTROLS
-			if (_v_input.pressed && jump_count < array_length(jump_array)) {
-				jump();
-			}
-			// gravity
-			var _gravity = grv;
-			v_speed = v_speed + ((v_speed > 0)? grv - fall_fric : grv );
-			
-			// RETURNS v_speed
-			
-		// move and collide
-			var _colliders = movement_collision(h_speed,v_speed,obj_collision);
-			// set h_speed to 0 when hitting wall
-	        if(array_length(_colliders.h_colliders) != 0){
-	            h_speed = 0;
-	        }
-			// set v_speed to 0 when hitting ground
-			if(array_length(_colliders.v_colliders) != 0){
-	            v_speed = 0;
-	        }
-			
-			// TESTING // ***
-			test1 = array_length(_colliders.v_colliders);
-			
-			on_ground_check();
-			if (!on_ground and state != state.mid_air) {
-				state.set_state(state.mid_air);	
-			}
-		var _moving = (h_speed != 0 or !on_ground);
-		return _moving;
+	// INPUT CHECK
+	var _h_input = cmp_playerInput.get_h();
+	var _v_input = cmp_playerInput.get_v();
+	var _sprint_input = cmp_playerInput.get_sprint();
+	// HORIZONTAL CONTROLS
+    if (_h_input != 0) {
+        // increasing speed
+        if (_sprint_input.check) {
+            // running
+            h_speed = (_h_input) * __.base_speed;
+        }else{
+            // walking
+            h_speed = (_h_input) * __.base_speed * __.walk_speed;
+        }
+    } else { 
+		// stopping
+		h_speed = 0;
+    }
+	// RETURNS h_speed
+	
+	// VERTICAL CONTROLS
+	if (_v_input.pressed && jump_count < array_length(jump_array)) {
+		jump();
 	}
+	// gravity
+	var _gravity = grv;
+	v_speed = v_speed + ((v_speed > 0)? grv - fall_fric : grv );
+	
+	// RETURNS v_speed
+	
+	// Move and collide
+	var _colliders = movement_collision(h_speed,v_speed,obj_collision);
+	// set h_speed to 0 when hitting wall
+	if(array_length(_colliders.h_colliders) != 0){
+	    h_speed = 0;
+	}
+	// set v_speed to 0 when hitting ground
+	if(array_length(_colliders.v_colliders) != 0){
+	    v_speed = 0;
+	}
+	on_ground_check();
+	if (!on_ground and state != state.mid_air) {
+		state.set_state(state.mid_air);	
+	}
+	var _moving = (h_speed != 0 or !on_ground);
+	return _moving;
+}
 // //
 movement_collision = function(_hsp, _vsp, _collsion_object) {
 		// apply speed with collision
@@ -210,10 +191,9 @@ set_pos = function(_x,_y){
 cmp_state_animation.init_on_instance(self);
 cmp_state_logic.init_on_instance(self);
 
-/// CREATE CALLING
-// body parts initialization
-bodyparts_array = [];
-draw_separate_self = true;
+/// ON CREATE
+// Set player 1 unit closer to the screen
+depth -= 1;
 
 // constructor
 bodypart = function(_sprite, _follow, _offset_x, _offset_y, _target_color, _new_color, _config = function() {}) constructor {

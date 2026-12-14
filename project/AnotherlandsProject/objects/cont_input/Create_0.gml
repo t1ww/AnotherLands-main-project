@@ -1,8 +1,7 @@
 /// @description > cont_input Create event
-
-// INPUT LOGICS
-// //
-check_all = function() { 
+// > code here
+// Functions
+check_all = function() {
 	// all provided keys must be held down for true
 	for (var _i = 0; _i < argument_count; _i++) {
 		var _chk = true;
@@ -12,7 +11,7 @@ check_all = function() {
 	
 	return true; // when all keys were being held down, return true;
 }
-// //
+
 check_pressed = function() {
 	// check any of these keys being pressed (once)
 	for (var _i = 0; _i < argument_count; _i++) {
@@ -23,7 +22,7 @@ check_pressed = function() {
 	
 	return false; // none of the keys were pressed
 }
-// //
+
 check_hold = function() {
 	// check any of these keys being held down
 	for (var _i = 0; _i < argument_count; _i++) {
@@ -34,7 +33,7 @@ check_hold = function() {
 	
 	return false; // none of the keys were held down
 }
-// //
+
 check_released = function() {
 	// check any of these keys being pressed (once)
 	for (var _i = 0; _i < argument_count; _i++) {

@@ -1,6 +1,6 @@
 /// @description > cont_game Create event
 // > code here
-/// Variables ///
+/// Variable initializations
 // Spawnpoint when entering a room
 spawn_id = 0;
 

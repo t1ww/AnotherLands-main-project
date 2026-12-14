@@ -38,5 +38,5 @@ character_destroy = function() {
 	return self;
 }
 
-// On create
+/// ON CREATE
 character_create(50,50);

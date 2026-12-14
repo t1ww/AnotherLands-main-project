@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"p_components",
+  "%Name":"p_cmp",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"p_components",
+  "name":"p_cmp",
   "overriddenProperties":[],
   "parent":{
     "name":"Parents",
