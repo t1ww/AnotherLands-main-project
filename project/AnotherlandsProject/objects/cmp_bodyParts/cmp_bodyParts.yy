@@ -8,8 +8,8 @@
   "name":"cmp_bodyParts",
   "overriddenProperties":[],
   "parent":{
-    "name":"Components",
-    "path":"folders/src/Main/Features/Entities/Player/Character/Components.yy",
+    "name":"parts",
+    "path":"folders/src/Main/Features/Entities/Player/Character/Components/parts.yy",
   },
   "parentObjectId":{
     "name":"p_cmp",

@@ -13,7 +13,10 @@
     "name":"Character",
     "path":"folders/src/Main/Features/Entities/Player/Character.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_character",
+    "path":"objects/obj_character/obj_character.yy",
+  },
   "persistent":true,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

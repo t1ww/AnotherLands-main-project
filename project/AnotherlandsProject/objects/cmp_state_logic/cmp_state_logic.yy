@@ -8,8 +8,8 @@
   "name":"cmp_state_logic",
   "overriddenProperties":[],
   "parent":{
-    "name":"Components",
-    "path":"folders/src/Main/Features/Entities/Player/Character/Components.yy",
+    "name":"states",
+    "path":"folders/src/Main/Features/Entities/Player/Character/Components/states.yy",
   },
   "parentObjectId":{
     "name":"p_cmp",

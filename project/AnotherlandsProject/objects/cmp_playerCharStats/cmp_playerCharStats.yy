@@ -1,15 +1,15 @@
 {
   "$GMObject":"",
-  "%Name":"cmp_playerCharacterStats",
+  "%Name":"cmp_playerCharStats",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"cmp_playerCharacterStats",
+  "name":"cmp_playerCharStats",
   "overriddenProperties":[],
   "parent":{
-    "name":"Components",
-    "path":"folders/src/Main/Features/Entities/Player/Character/Components.yy",
+    "name":"attributes",
+    "path":"folders/src/Main/Features/Entities/Player/Character/Components/attributes.yy",
   },
   "parentObjectId":{
     "name":"p_cmp",
