@@ -50,23 +50,12 @@ character_color = {
 	pants : c_white,
 }
 
-// dynamic stats
+// Dynamic stats
 h_speed = 0;
 v_speed = 0;
 facing_direction = RIGHT; // RIGHT = 1, LEFT = -1;
 
-// Jumps
-normal_jump = function(){
-	v_speed = -__.jump_spd;
-}
-jump_count = 0;
-jump_array = [normal_jump,normal_jump];
-
-// Body parts initialization
-bodyparts_array = [];
-draw_separate_self = true;
-
-/// Functions
+// Movements
 movement = function() {
 	// INPUT CHECK
 	var _h_input = cmp_playerInput.get_h();
@@ -123,68 +112,76 @@ movement_collision = function(_hsp, _vsp, _collsion_object) {
 	return { h_colliders : _h_colliders, v_colliders : _v_colliders };
 }
 
-/// OTHERS
-set_sprite = function(_spr) {
-		if(sprite_index != _spr) {
-			sprite_index = _spr;	
-		}
-	}
-// //
-animation_wrap = function(_start, _end) {
-		if (image_index < _start or image_index > _end) {
-			image_index = _start;
-		}
-	}
-
 on_ground = function() {
-		if (y != __.prev_y or !place_meeting(x,bbox_bottom,obj_collision)) {
-			__.prev_y = y;
-			return false;
-		} else {
-			return true;	
-		}
+	if (y != __.prev_y or !place_meeting(x,bbox_bottom,obj_collision)) {
+		__.prev_y = y;
+		return false;
+	} else {
+		return true;	
 	}
-// //
-jump = function() {
-		jump_array[jump_count]();
-		jump_count++;	
-	}
-// //
-jump_ext = function(_hsp,_vsp,_extra_function = function() {}) {
-		h_speed += _hsp;
-		v_speed =  _vsp;
-		_extra_function();
-	}
-// //
-set_facing_direction = function(_dir) {
-		facing_direction = (_dir == 0)? 1: _dir;
-		image_xscale     = facing_direction;	
-	}
+}
 
-/// HANDLES
-// dashing
-	handle_dash = function() {
-			var _dash = cmp_playerInput.get_dash();
-			if (_dash and __.can_dash) {
-				state.set_state(state.dash);
-			}	
-		}
+normal_jump = function(){
+	v_speed = -__.jump_spd;
+}
+jump_count = 0;
+jump_array = [normal_jump,normal_jump];
 	
-/// SETTER
-// position
+jump = function() {
+	jump_array[jump_count]();
+	jump_count++;	
+}
+	
+jump_ext = function(_hsp,_vsp,_extra_function = function() {}) {
+	h_speed += _hsp;
+	v_speed =  _vsp;
+	_extra_function();
+}
+
+/// Handles
+handle_dash = function() {
+	var _dash = cmp_playerInput.get_dash();
+	if (_dash and __.can_dash) {
+		state.set_state(state.dash);
+	}	
+}
+
+/// Setters
 set_pos = function(_x,_y){
 	x = _x;
 	y = _y;
 	return self;
 }
 
-// States
-cmp_state_animation.init_on_instance(self);
-cmp_state_logic.init_on_instance(self);
+set_sprite = function(_spr) {
+	if(sprite_index != _spr) {
+		sprite_index = _spr;	
+	}
+}
+
+set_facing_direction = function(_dir) {
+	facing_direction = (_dir == 0)? 1: _dir;
+	image_xscale     = facing_direction;	
+}
+
+// Animations
+animation_wrap = function(_start, _end) {
+	if (image_index < _start or image_index > _end) {
+		image_index = _start;
+	}
+}
 
 /// ON CREATE
 // Set player 1 unit closer to the screen
 depth -= 1;
+
+// States
+cmp_state_animation.init_on_instance(self);
+cmp_state_logic.init_on_instance(self);
+
+// Body parts
+bodyparts_array = [];
+draw_separate_self = true;
 
 // Constructor
 bodypart = function(_sprite, _follow, _offset_x, _offset_y, _target_color, _new_color, _config = function() {}) constructor {
