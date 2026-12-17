@@ -111,6 +111,7 @@
     {"id":{"name":"Purpose","path":"notes/Purpose/Purpose.yy",},},
     {"id":{"name":"temp_notes","path":"notes/temp_notes/temp_notes.yy",},},
     {"id":{"name":"testing rooms list","path":"notes/testing rooms list/testing rooms list.yy",},},
+    {"id":{"name":"cmp_bodyParts","path":"objects/cmp_bodyParts/cmp_bodyParts.yy",},},
     {"id":{"name":"cmp_connection","path":"objects/cmp_connection/cmp_connection.yy",},},
     {"id":{"name":"cmp_debugPlayer","path":"objects/cmp_debugPlayer/cmp_debugPlayer.yy",},},
     {"id":{"name":"cmp_eyesBlinking","path":"objects/cmp_eyesBlinking/cmp_eyesBlinking.yy",},},
